@@ -1,0 +1,141 @@
+<!doctype html><html lang="zh-Hant-HK"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><title>BSW Sample Sale Lookbook</title></head><body>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<style>
+:root{
+  --ivory:#F7F1EA; --paper:#FFFDFA; --ink:#3A3532; --ink-2:#6E6660; --line:#E6DDD3;
+  --rose:#D8A7A0; --rose-deep:#9A5E58; --sage:#9CAF88; --gold:#C9A45C;
+  --bg:var(--ivory); --card:var(--paper); --fg:var(--ink); --muted:var(--ink-2);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){ --bg:#231F1D; --card:#2E2926; --fg:#F3ECE4; --muted:#B9AEA5; --line:#463E39; }
+}
+:root[data-theme="dark"]{ --bg:#231F1D; --card:#2E2926; --fg:#F3ECE4; --muted:#B9AEA5; --line:#463E39; }
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:"Noto Sans TC",-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;font-size:15px;line-height:1.55}
+.wrap{max-width:900px;margin:0 auto;padding-block:0 48px;padding-inline:16px}
+header{padding-block:28px 18px;text-align:center;border-bottom:1px solid var(--line)}
+.brand{font-family:"Cormorant Garamond","Times New Roman",serif;font-size:14px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+h1{font-family:"Cormorant Garamond","Times New Roman",serif;font-weight:500;font-size:44px;line-height:1;margin:6px 0 10px;letter-spacing:.04em;text-wrap:balance}
+.info{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 14px;font-size:14px;color:var(--fg)}
+.info b{font-weight:500}
+.addr{margin-top:8px;font-size:13px;color:var(--muted)}
+.note{margin-top:10px;font-size:13px;color:var(--rose-deep)}
+.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);display:flex;gap:6px;padding-block:12px;border-bottom:1px solid var(--line)}
+.tab{flex:1;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:999px;padding:9px 0;font:inherit;font-size:14px;cursor:pointer}
+.tab[aria-selected="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+:root[data-theme="dark"] .tab[aria-selected="true"]{background:var(--rose);color:var(--ink)}
+.count{font-size:12px;color:var(--muted);padding-block:10px 4px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media(min-width:640px){.grid{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:900px){.grid{grid-template-columns:repeat(4,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:6px;overflow:hidden;cursor:pointer;padding:0;text-align:left;font:inherit;color:inherit}
+.card:focus-visible{outline:2px solid var(--rose-deep);outline-offset:2px}
+.ph{position:relative;aspect-ratio:3/4;background:var(--line);max-width:100%}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ph .n{position:absolute;right:6px;bottom:6px;background:rgba(58,53,50,.7);color:#fff;font-size:11px;padding:2px 6px;border-radius:999px}
+.soldtag{position:absolute;inset:0;display:grid;place-items:center;background:rgba(247,241,234,.55)}
+.soldtag span{background:var(--ink);color:#fff;letter-spacing:.2em;font-size:12px;padding:6px 12px}
+.meta{display:flex;justify-content:space-between;align-items:center;padding:8px 10px}
+.code{font-family:"Cormorant Garamond",serif;font-size:18px;font-weight:600;letter-spacing:.06em}
+.cat{font-size:11px;color:var(--muted)}
+.card.sold .ph img{filter:grayscale(.6)}
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:20;background:rgba(35,31,29,.96);color:#fff;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+.lb-top{display:flex;justify-content:space-between;align-items:center;padding:10px 14px}
+.lb-top .code{font-size:22px}
+.close{background:none;border:0;color:#fff;font-size:28px;line-height:1;cursor:pointer;padding:4px 8px}
+.lb-imgs{flex:1;overflow:auto;display:flex;flex-direction:column;gap:8px;align-items:center;padding:0 8px}
+.lb-imgs img{max-width:100%;max-height:calc(100dvh - 150px);object-fit:contain;display:block}
+.lb-bot{display:flex;gap:10px;padding:12px 14px;align-items:center;justify-content:space-between}
+.hint{font-size:12px;color:#CFC5BC}
+.wa{display:inline-flex;align-items:center;gap:8px;background:var(--rose);color:var(--ink);text-decoration:none;font-weight:700;padding:12px 18px;border-radius:999px;font-size:15px;white-space:nowrap}
+.wa.off{background:#6E6660;color:#F3ECE4;pointer-events:none}
+.wa svg{width:18px;height:18px}
+.nav{background:none;border:1px solid #6E6660;color:#fff;border-radius:999px;width:38px;height:38px;font-size:18px;cursor:pointer}
+footer{margin-top:36px;text-align:center;font-size:12px;color:var(--muted);line-height:1.8}
+footer a{color:var(--rose-deep)}
+@media(prefers-reduced-motion:no-preference){.card{transition:transform .15s}.card:hover{transform:translateY(-2px)}}
+</style>
+
+<div class="wrap">
+<header>
+  <div class="brand">Bride Sweet Wedding</div>
+  <h1>Sample Sale</h1>
+  <div class="info"><b>10 月 1–4 日（四至日）</b><span>12:00–19:00</span><span>需預約</span></div>
+  <div class="addr">九龍灣宏照道 23 號第一集團中心 1506B 室</div>
+  <div class="note">全部 sample 賣斷，賣咗就冇 ・ 價錢同碼數 WhatsApp 查詢</div>
+</header>
+
+<div class="tabs" role="tablist">
+  <button class="tab" role="tab" id="tab-all" aria-selected="true" data-cat="">全部</button>
+  <button class="tab" role="tab" id="tab-w" aria-selected="false" data-cat="婚紗">婚紗</button>
+  <button class="tab" role="tab" id="tab-e" aria-selected="false" data-cat="晚裝">晚裝</button>
+</div>
+<div class="count" id="count"></div>
+<div class="grid" id="grid"></div>
+
+<footer>
+  睇中邊件，撳「留位」會開 WhatsApp，款號自動帶埋。<br>
+  WhatsApp <a href="https://wa.me/85291892205">9189 2205</a>
+</footer>
+</div>
+
+<div class="lb" id="lb" hidden>
+  <div class="lb-top">
+    <div><span class="code" id="lb-code"></span> <span class="hint" id="lb-cat"></span></div>
+    <button class="close" id="lb-close" aria-label="關閉">×</button>
+  </div>
+  <div class="lb-imgs" id="lb-imgs"></div>
+  <div class="lb-bot">
+    <div style="display:flex;gap:8px"><button class="nav" id="prev" aria-label="上一款">‹</button><button class="nav" id="next" aria-label="下一款">›</button></div>
+    <a class="wa" id="lb-wa" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 12 12 0 0 0 4.6 4c1.7.7 2.1.6 2.8.5a2.4 2.4 0 0 0 1.6-1.1 2 2 0 0 0 .1-1.1c0-.1-.2-.2-.5-.3z"/></svg>
+      <span id="lb-wa-text">留位試呢件</span>
+    </a>
+  </div>
+</div>
+
+<script>
+const DATA=[{"code": "W-01", "cat": "婚紗", "sold": false, "imgs": [{"big": "img/W-01a.jpg", "thumb": "img/W-01a_t.jpg", "w": 1366, "h": 2048}, {"big": "img/W-01b.jpg", "thumb": "img/W-01b_t.jpg", "w": 1366, "h": 2048}, {"big": "img/W-01c.jpg", "thumb": "img/W-01c_t.jpg", "w": 1366, "h": 2048}]}, {"code": "W-02", "cat": "婚紗", "sold": false, "imgs": [{"big": "img/W-02a.jpg", "thumb": "img/W-02a_t.jpg", "w": 550, "h": 780}]}, {"code": "W-03", "cat": "婚紗", "sold": false, "imgs": [{"big": "img/W-03a.jpg", "thumb": "img/W-03a_t.jpg", "w": 1200, "h": 1800}, {"big": "img/W-03b.jpg", "thumb": "img/W-03b_t.jpg", "w": 1800, "h": 1200}, {"big": "img/W-03c.jpg", "thumb": "img/W-03c_t.jpg", "w": 1200, "h": 1800}, {"big": "img/W-03d.jpg", "thumb": "img/W-03d_t.jpg", "w": 1066, "h": 1600}]}, {"code": "W-04", "cat": "婚紗", "sold": false, "imgs": [{"big": "img/W-04a.jpg", "thumb": "img/W-04a_t.jpg", "w": 1366, "h": 2048}]}, {"code": "W-05", "cat": "婚紗", "sold": false, "imgs": [{"big": "img/W-05a.jpg", "thumb": "img/W-05a_t.jpg", "w": 1066, "h": 1600}, {"big": "img/W-05b.jpg", "thumb": "img/W-05b_t.jpg", "w": 1365, "h": 2048}]}, {"code": "W-06", "cat": "婚紗", "sold": false, "imgs": [{"big": "img/W-06a.jpg", "thumb": "img/W-06a_t.jpg", "w": 550, "h": 780}]}, {"code": "W-07", "cat": "婚紗", "sold": false, "imgs": [{"big": "img/W-07a.jpg", "thumb": "img/W-07a_t.jpg", "w": 1066, "h": 1600}]}, {"code": "W-08", "cat": "婚紗", "sold": false, "imgs": [{"big": "img/W-08a.jpg", "thumb": "img/W-08a_t.jpg", "w": 1066, "h": 1600}, {"big": "img/W-08b.jpg", "thumb": "img/W-08b_t.jpg", "w": 1066, "h": 1600}, {"big": "img/W-08c.jpg", "thumb": "img/W-08c_t.jpg", "w": 1280, "h": 1600}]}, {"code": "W-09", "cat": "婚紗", "sold": false, "imgs": [{"big": "img/W-09a.jpg", "thumb": "img/W-09a_t.jpg", "w": 1365, "h": 2048}, {"big": "img/W-09b.jpg", "thumb": "img/W-09b_t.jpg", "w": 1066, "h": 1600}, {"big": "img/W-09c.jpg", "thumb": "img/W-09c_t.jpg", "w": 1066, "h": 1600}]}, {"code": "W-10", "cat": "婚紗", "sold": false, "imgs": [{"big": "img/W-10a.jpg", "thumb": "img/W-10a_t.jpg", "w": 1365, "h": 2048}, {"big": "img/W-10b.jpg", "thumb": "img/W-10b_t.jpg", "w": 1066, "h": 1600}, {"big": "img/W-10c.jpg", "thumb": "img/W-10c_t.jpg", "w": 1066, "h": 1600}]}, {"code": "W-11", "cat": "婚紗", "sold": false, "imgs": [{"big": "img/W-11a.jpg", "thumb": "img/W-11a_t.jpg", "w": 1000, "h": 1503}]}, {"code": "W-12", "cat": "婚紗", "sold": false, "imgs": [{"big": "img/W-12a.jpg", "thumb": "img/W-12a_t.jpg", "w": 700, "h": 1050}]}, {"code": "W-13", "cat": "婚紗", "sold": false, "imgs": [{"big": "img/W-13a.jpg", "thumb": "img/W-13a_t.jpg", "w": 1366, "h": 2048}]}, {"code": "W-14", "cat": "婚紗", "sold": false, "imgs": [{"big": "img/W-14a.jpg", "thumb": "img/W-14a_t.jpg", "w": 1366, "h": 2048}]}, {"code": "W-15", "cat": "婚紗", "sold": false, "imgs": [{"big": "img/W-15a.jpg", "thumb": "img/W-15a_t.jpg", "w": 1366, "h": 2048}]}, {"code": "W-16", "cat": "婚紗", "sold": false, "imgs": [{"big": "img/W-16a.jpg", "thumb": "img/W-16a_t.jpg", "w": 1366, "h": 2048}]}, {"code": "W-17", "cat": "婚紗", "sold": false, "imgs": [{"big": "img/W-17a.jpg", "thumb": "img/W-17a_t.jpg", "w": 1068, "h": 1600}, {"big": "img/W-17b.jpg", "thumb": "img/W-17b_t.jpg", "w": 1066, "h": 1600}]}, {"code": "W-18", "cat": "婚紗", "sold": false, "imgs": [{"big": "img/W-18a.jpg", "thumb": "img/W-18a_t.jpg", "w": 1199, "h": 1600}]}, {"code": "W-19", "cat": "婚紗", "sold": false, "imgs": [{"big": "img/W-19a.jpg", "thumb": "img/W-19a_t.jpg", "w": 1067, "h": 1600}]}, {"code": "W-20", "cat": "婚紗", "sold": false, "imgs": [{"big": "img/W-20a.jpg", "thumb": "img/W-20a_t.jpg", "w": 1037, "h": 1600}]}, {"code": "W-21", "cat": "婚紗", "sold": false, "imgs": [{"big": "img/W-21a.jpg", "thumb": "img/W-21a_t.jpg", "w": 1067, "h": 1600}]}, {"code": "W-22", "cat": "婚紗", "sold": false, "imgs": [{"big": "img/W-22a.jpg", "thumb": "img/W-22a_t.jpg", "w": 1366, "h": 2048}, {"big": "img/W-22b.jpg", "thumb": "img/W-22b_t.jpg", "w": 1366, "h": 2048}]}, {"code": "W-23", "cat": "婚紗", "sold": false, "imgs": [{"big": "img/W-23a.jpg", "thumb": "img/W-23a_t.jpg", "w": 682, "h": 1024}, {"big": "img/W-23b.jpg", "thumb": "img/W-23b_t.jpg", "w": 682, "h": 1024}, {"big": "img/W-23c.jpg", "thumb": "img/W-23c_t.jpg", "w": 750, "h": 1125}, {"big": "img/W-23d.jpg", "thumb": "img/W-23d_t.jpg", "w": 750, "h": 1125}]}, {"code": "W-24", "cat": "婚紗", "sold": false, "imgs": [{"big": "img/W-24a.jpg", "thumb": "img/W-24a_t.jpg", "w": 1066, "h": 1600}]}, {"code": "W-25", "cat": "婚紗", "sold": false, "imgs": [{"big": "img/W-25a.jpg", "thumb": "img/W-25a_t.jpg", "w": 1276, "h": 1927}, {"big": "img/W-25b.jpg", "thumb": "img/W-25b_t.jpg", "w": 1367, "h": 2048}]}, {"code": "W-26", "cat": "婚紗", "sold": false, "imgs": [{"big": "img/W-26a.jpg", "thumb": "img/W-26a_t.jpg", "w": 1068, "h": 1600}]}, {"code": "W-27", "cat": "婚紗", "sold": false, "imgs": [{"big": "img/W-27a.jpg", "thumb": "img/W-27a_t.jpg", "w": 1380, "h": 1840}, {"big": "img/W-27b.jpg", "thumb": "img/W-27b_t.jpg", "w": 1348, "h": 1797}]}, {"code": "W-28", "cat": "婚紗", "sold": false, "imgs": [{"big": "img/W-28a.jpg", "thumb": "img/W-28a_t.jpg", "w": 1000, "h": 1540}, {"big": "img/W-28b.jpg", "thumb": "img/W-28b_t.jpg", "w": 1000, "h": 1540}]}, {"code": "W-29", "cat": "婚紗", "sold": false, "imgs": [{"big": "img/W-29a.jpg", "thumb": "img/W-29a_t.jpg", "w": 1066, "h": 1600}, {"big": "img/W-29b.jpg", "thumb": "img/W-29b_t.jpg", "w": 1600, "h": 1066}]}, {"code": "W-30", "cat": "婚紗", "sold": false, "imgs": [{"big": "img/W-30a.jpg", "thumb": "img/W-30a_t.jpg", "w": 1000, "h": 1499}, {"big": "img/W-30b.jpg", "thumb": "img/W-30b_t.jpg", "w": 1000, "h": 1499}]}, {"code": "W-31", "cat": "婚紗", "sold": false, "imgs": [{"big": "img/W-31a.jpg", "thumb": "img/W-31a_t.jpg", "w": 1066, "h": 1600}]}, {"code": "W-32", "cat": "婚紗", "sold": false, "imgs": [{"big": "img/W-32a.jpg", "thumb": "img/W-32a_t.jpg", "w": 1037, "h": 1600}]}, {"code": "W-33", "cat": "婚紗", "sold": false, "imgs": [{"big": "img/W-33a.jpg", "thumb": "img/W-33a_t.jpg", "w": 1200, "h": 1600}, {"big": "img/W-33b.jpg", "thumb": "img/W-33b_t.jpg", "w": 1200, "h": 1600}]}, {"code": "W-34", "cat": "婚紗", "sold": false, "imgs": [{"big": "img/W-34a.jpg", "thumb": "img/W-34a_t.jpg", "w": 1200, "h": 1600}, {"big": "img/W-34b.jpg", "thumb": "img/W-34b_t.jpg", "w": 1200, "h": 1600}]}, {"code": "W-36", "cat": "婚紗", "sold": false, "imgs": [{"big": "img/W-36a.jpg", "thumb": "img/W-36a_t.jpg", "w": 1200, "h": 1600}, {"big": "img/W-36b.jpg", "thumb": "img/W-36b_t.jpg", "w": 1200, "h": 1600}]}, {"code": "W-37", "cat": "婚紗", "sold": false, "imgs": [{"big": "img/W-37a.jpg", "thumb": "img/W-37a_t.jpg", "w": 1206, "h": 1163}]}, {"code": "W-38", "cat": "婚紗", "sold": false, "imgs": [{"big": "img/W-38a.jpg", "thumb": "img/W-38a_t.jpg", "w": 1600, "h": 1600}]}, {"code": "W-39", "cat": "婚紗", "sold": false, "imgs": [{"big": "img/W-39a.jpg", "thumb": "img/W-39a_t.jpg", "w": 1066, "h": 1600}, {"big": "img/W-39b.jpg", "thumb": "img/W-39b_t.jpg", "w": 1066, "h": 1600}]}, {"code": "W-40", "cat": "婚紗", "sold": false, "imgs": [{"big": "img/W-40a.jpg", "thumb": "img/W-40a_t.jpg", "w": 550, "h": 780}]}, {"code": "W-41", "cat": "婚紗", "sold": false, "imgs": [{"big": "img/W-41a.jpg", "thumb": "img/W-41a_t.jpg", "w": 1064, "h": 1600}, {"big": "img/W-41b.jpg", "thumb": "img/W-41b_t.jpg", "w": 1064, "h": 1600}]}, {"code": "W-42", "cat": "婚紗", "sold": false, "imgs": [{"big": "img/W-42a.jpg", "thumb": "img/W-42a_t.jpg", "w": 1067, "h": 1334}]}, {"code": "W-43", "cat": "婚紗", "sold": false, "imgs": [{"big": "img/W-43a.jpg", "thumb": "img/W-43a_t.jpg", "w": 1200, "h": 1600}]}, {"code": "W-44", "cat": "婚紗", "sold": false, "imgs": [{"big": "img/W-44a.jpg", "thumb": "img/W-44a_t.jpg", "w": 1067, "h": 1600}, {"big": "img/W-44b.jpg", "thumb": "img/W-44b_t.jpg", "w": 1067, "h": 1600}]}, {"code": "W-45", "cat": "婚紗", "sold": false, "imgs": [{"big": "img/W-45a.jpg", "thumb": "img/W-45a_t.jpg", "w": 1066, "h": 1600}]}, {"code": "W-46", "cat": "婚紗", "sold": false, "imgs": [{"big": "img/W-46a.jpg", "thumb": "img/W-46a_t.jpg", "w": 1066, "h": 1600}, {"big": "img/W-46b.jpg", "thumb": "img/W-46b_t.jpg", "w": 1108, "h": 1600}]}, {"code": "W-47", "cat": "婚紗", "sold": false, "imgs": [{"big": "img/W-47a.jpg", "thumb": "img/W-47a_t.jpg", "w": 1066, "h": 1600}]}, {"code": "W-48", "cat": "婚紗", "sold": false, "imgs": [{"big": "img/W-48a.jpg", "thumb": "img/W-48a_t.jpg", "w": 1020, "h": 1600}]}, {"code": "W-49", "cat": "婚紗", "sold": false, "imgs": [{"big": "img/W-49a.jpg", "thumb": "img/W-49a_t.jpg", "w": 993, "h": 1494}]}, {"code": "E-01", "cat": "晚裝", "sold": false, "imgs": [{"big": "img/E-01a.jpg", "thumb": "img/E-01a_t.jpg", "w": 800, "h": 800}]}, {"code": "E-02", "cat": "晚裝", "sold": false, "imgs": [{"big": "img/E-02a.jpg", "thumb": "img/E-02a_t.jpg", "w": 1366, "h": 2048}, {"big": "img/E-02b.jpg", "thumb": "img/E-02b_t.jpg", "w": 1366, "h": 2048}]}, {"code": "E-03", "cat": "晚裝", "sold": false, "imgs": [{"big": "img/E-03a.jpg", "thumb": "img/E-03a_t.jpg", "w": 1536, "h": 2048}, {"big": "img/E-03b.jpg", "thumb": "img/E-03b_t.jpg", "w": 959, "h": 1280}]}, {"code": "E-05", "cat": "晚裝", "sold": false, "imgs": [{"big": "img/E-05a.jpg", "thumb": "img/E-05a_t.jpg", "w": 1530, "h": 2048}, {"big": "img/E-05b.jpg", "thumb": "img/E-05b_t.jpg", "w": 1530, "h": 2048}]}, {"code": "E-06", "cat": "晚裝", "sold": false, "imgs": [{"big": "img/E-06a.jpg", "thumb": "img/E-06a_t.jpg", "w": 1536, "h": 2048}]}, {"code": "E-07", "cat": "晚裝", "sold": false, "imgs": [{"big": "img/E-07a.jpg", "thumb": "img/E-07a_t.jpg", "w": 1536, "h": 2048}, {"big": "img/E-07b.jpg", "thumb": "img/E-07b_t.jpg", "w": 1536, "h": 2048}]}, {"code": "E-09", "cat": "晚裝", "sold": false, "imgs": [{"big": "img/E-09a.jpg", "thumb": "img/E-09a_t.jpg", "w": 1536, "h": 2048}, {"big": "img/E-09b.jpg", "thumb": "img/E-09b_t.jpg", "w": 1402, "h": 2048}]}, {"code": "E-11", "cat": "晚裝", "sold": false, "imgs": [{"big": "img/E-11a.jpg", "thumb": "img/E-11a_t.jpg", "w": 1530, "h": 2048}, {"big": "img/E-11b.jpg", "thumb": "img/E-11b_t.jpg", "w": 1530, "h": 2048}]}, {"code": "E-14", "cat": "晚裝", "sold": false, "imgs": [{"big": "img/E-14a.jpg", "thumb": "img/E-14a_t.jpg", "w": 1366, "h": 2048}, {"big": "img/E-14b.jpg", "thumb": "img/E-14b_t.jpg", "w": 1366, "h": 2048}]}, {"code": "E-15", "cat": "晚裝", "sold": false, "imgs": [{"big": "img/E-15a.jpg", "thumb": "img/E-15a_t.jpg", "w": 1194, "h": 1600}]}, {"code": "E-16", "cat": "晚裝", "sold": false, "imgs": [{"big": "img/E-16a.jpg", "thumb": "img/E-16a_t.jpg", "w": 1194, "h": 1600}]}, {"code": "E-17", "cat": "晚裝", "sold": false, "imgs": [{"big": "img/E-17a.jpg", "thumb": "img/E-17a_t.jpg", "w": 1194, "h": 1600}]}, {"code": "E-18", "cat": "晚裝", "sold": false, "imgs": [{"big": "img/E-18a.jpg", "thumb": "img/E-18a_t.jpg", "w": 1194, "h": 1600}]}, {"code": "E-19", "cat": "晚裝", "sold": false, "imgs": [{"big": "img/E-19a.jpg", "thumb": "img/E-19a_t.jpg", "w": 1194, "h": 1600}]}, {"code": "E-20", "cat": "晚裝", "sold": false, "imgs": [{"big": "img/E-20a.jpg", "thumb": "img/E-20a_t.jpg", "w": 1194, "h": 1600}]}, {"code": "E-21", "cat": "晚裝", "sold": false, "imgs": [{"big": "img/E-21a.jpg", "thumb": "img/E-21a_t.jpg", "w": 682, "h": 1024}]}, {"code": "E-22", "cat": "晚裝", "sold": false, "imgs": [{"big": "img/E-22a.jpg", "thumb": "img/E-22a_t.jpg", "w": 1194, "h": 1600}]}, {"code": "E-23", "cat": "晚裝", "sold": false, "imgs": [{"big": "img/E-23a.jpg", "thumb": "img/E-23a_t.jpg", "w": 1174, "h": 1600}]}, {"code": "E-24", "cat": "晚裝", "sold": false, "imgs": [{"big": "img/E-24a.jpg", "thumb": "img/E-24a_t.jpg", "w": 1068, "h": 1600}]}, {"code": "E-25", "cat": "晚裝", "sold": false, "imgs": [{"big": "img/E-25a.jpg", "thumb": "img/E-25a_t.jpg", "w": 1600, "h": 1066}]}, {"code": "E-26", "cat": "晚裝", "sold": false, "imgs": [{"big": "img/E-26a.jpg", "thumb": "img/E-26a_t.jpg", "w": 682, "h": 1024}]}, {"code": "E-27", "cat": "晚裝", "sold": false, "imgs": [{"big": "img/E-27a.jpg", "thumb": "img/E-27a_t.jpg", "w": 1066, "h": 1600}]}], WA="85291892205";
+let cat="", list=DATA, cur=-1;
+const grid=document.getElementById("grid"), count=document.getElementById("count");
+function render(){
+  list=cat?DATA.filter(d=>d.cat===cat):DATA;
+  const left=list.filter(d=>!d.sold).length;
+  count.textContent=`${list.length} 款 ・ 尚餘 ${left} 款`;
+  grid.innerHTML=list.map((d,i)=>`
+    <button class="card${d.sold?" sold":""}" data-i="${i}" aria-label="${d.code}${d.sold?" 已售":""}">
+      <div class="ph"><img loading="lazy" src="${d.imgs[0].thumb}" alt="${d.code}">
+        ${d.imgs.length>1?`<span class="n">${d.imgs.length} 張</span>`:""}
+        ${d.sold?`<div class="soldtag"><span>已售</span></div>`:""}</div>
+      <div class="meta"><span class="code">${d.code}</span><span class="cat">${d.cat}</span></div>
+    </button>`).join("");
+}
+document.querySelectorAll(".tab").forEach(t=>t.addEventListener("click",()=>{
+  document.querySelectorAll(".tab").forEach(x=>x.setAttribute("aria-selected","false"));
+  t.setAttribute("aria-selected","true"); cat=t.dataset.cat; render();
+}));
+grid.addEventListener("click",e=>{const c=e.target.closest(".card"); if(c) open(+c.dataset.i);});
+const lb=document.getElementById("lb");
+function open(i){
+  cur=i; const d=list[i];
+  document.getElementById("lb-code").textContent=d.code;
+  document.getElementById("lb-cat").textContent=d.cat+(d.sold?" ・ 已售":"");
+  document.getElementById("lb-imgs").innerHTML=d.imgs.map(m=>`<img src="${m.big}" alt="${d.code}">`).join("");
+  document.getElementById("lb-imgs").scrollTop=0;
+  const a=document.getElementById("lb-wa");
+  const msg=`你好，Sample Sale（10 月 1-4 日）我想留位試款號 ${d.code}，請問可以邊日？`;
+  a.href=`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`;
+  a.classList.toggle("off",d.sold);
+  document.getElementById("lb-wa-text").textContent=d.sold?"已售出":"留位試呢件";
+  lb.hidden=false; document.body.style.overflow="hidden";
+}
+function close(){lb.hidden=true; document.body.style.overflow="";}
+document.getElementById("lb-close").onclick=close;
+document.getElementById("prev").onclick=()=>open((cur-1+list.length)%list.length);
+document.getElementById("next").onclick=()=>open((cur+1)%list.length);
+document.addEventListener("keydown",e=>{ if(lb.hidden) return; if(e.key==="Escape") close(); if(e.key==="ArrowLeft") document.getElementById("prev").click(); if(e.key==="ArrowRight") document.getElementById("next").click(); });
+render();
+</script>
+</body></html>
