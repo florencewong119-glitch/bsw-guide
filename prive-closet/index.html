@@ -103,6 +103,7 @@ footer a:hover{color:var(--ink)}
 .filters img{width:20px;height:20px;border-radius:50%;object-fit:cover}
 .filters output{margin-left:auto;color:var(--soft)}
 .list{padding:0 var(--pad)}
+.shade{padding-top:clamp(20px,3vw,40px)}
 .empty{grid-column:1/-1;padding:40px 0}
 
 /* 詳情 */
@@ -151,7 +152,7 @@ footer a:hover{color:var(--ink)}
 <header class="top">
   <a class="logo" href="#/">Privé Closet by BS</a>
   <nav aria-label="主選單">
-    <a href="#/evening">晚宴</a><a href="#/ball">大型晚宴</a><a href="#/cocktail">酒會</a><a href="#/sleeves">有袖</a><a href="#/how">如何租借</a>
+    <a href="#/all">全部款式</a><a href="#/sleeves">有袖</a><a href="#/how">如何租借</a>
   </nav>
 </header>
 <main id="app" tabindex="-1" style="outline:0"></main>
@@ -170,8 +171,8 @@ const CATS={
   evening:{en:"Evening",zh:"晚宴",text:"修身及垂墜長裙，適合商會晚宴、周年晚會及頒獎典禮。",f:d=>d.occ==="evening"},
   ball:{en:"Ball Gown",zh:"大型晚宴",text:"大裙襬長裙，適合慈善晚宴及大型晚會。",f:d=>d.occ==="ball"},
   cocktail:{en:"Cocktail",zh:"酒會",text:"短裙及中長裙，適合酒會及較輕鬆的派對。",f:d=>d.occ==="cocktail"},
-  sleeves:{en:"With Sleeves",zh:"有袖",text:"有袖款式，包括晚宴及大型晚宴晚裝。",f:d=>d.sleeves},
-  all:{en:"All Gowns",zh:"全部款式",text:"可按顏色篩選，或由上方選擇場合。",f:()=>true}
+  sleeves:{en:"With Sleeves",zh:"有袖",text:"長袖、短袖及蓋肩款式。",f:d=>d.sleeves},
+  all:{en:"All Gowns",zh:"全部款式",text:"按顏色排列，可只看其中一個色系。",f:()=>true}
 };
 // 先排相片背景乾淨的款式；其餘按款號
 const LEAD=["P-10","P-37","P-20","P-07","P-42","P-04","P-16","P-28","P-01","P-35","P-39","P-05","P-41","P-30","P-36","P-06","P-08","P-13","P-51","P-50","P-49","P-26","P-55","P-44","P-70","P-65","P-67"];
@@ -202,8 +203,7 @@ const steps=`<ol class="steps">
 function how(){app.innerHTML=`<div class="intro"><h1>如何租借</h1></div><div class="list">${steps}</div>${member}`;}
 
 function home(){
-  app.innerHTML=`<div class="hero"><div><h1>下一場晚宴，<br>着哪一條裙？</h1><p>${DATA.length} 款晚裝，按場合或顏色挑選。</p><a class="btn light" href="#/all">瀏覽全部款式</a></div></div>
-  <div class="tiles">${["evening","ball","cocktail","sleeves"].map(tile).join("")}</div>
+  app.innerHTML=`<div class="hero"><div><h1>下一場晚宴，<br>着哪一條裙？</h1><p>${DATA.length} 款晚裝，按顏色挑選。</p><a class="btn light" href="#/all">瀏覽全部款式</a></div></div>
   <section><div class="head"><h2>按顏色挑選</h2></div><div class="cloth">${COLORS.map(c=>`<a href="#/all/${c}"><img loading="lazy" src="img/c-${c}.jpg" alt=""><span>${c}<small>${n(d=>GROUP[d.color]===c)} 款</small></span></a>`).join("")}</div></section>
   <section><div class="head"><h2>精選款式</h2><a class="more" href="#/all">查看全部 ${DATA.length} 款</a></div><div class="grid">${PICKS.map(by).filter(Boolean).map(card).join("")}</div></section>
   <section><div class="head"><h2>如何租借</h2></div>${steps}</section>${member}`;
@@ -214,20 +214,20 @@ function listing(k,color){
   const rows=color?base.filter(d=>GROUP[d.color]===color):base;
   app.innerHTML=`<div class="intro"><h1 class="latin">${c.en}<i>${c.zh}</i></h1><p>${c.text}</p></div>
   <div class="filters" role="group" aria-label="按顏色篩選"><button data-c="" aria-pressed="${!color}">全部顏色</button>${has.map(x=>`<button data-c="${x}" aria-pressed="${x===color}"><img src="img/c-${x}.jpg" alt="">${x}</button>`).join("")}<output>${rows.length} 款</output></div>
-  <div class="list grid">${rows.map(card).join("")}</div>${member}`;
+  ${k==="all"&&!color?COLORS.map(x=>`<section class="shade"><div class="head"><h2>${x}</h2><a class="more" href="#/all/${x}">只看${x} ${n(d=>GROUP[d.color]===x)} 款</a></div><div class="grid">${rows.filter(d=>GROUP[d.color]===x).map(card).join("")}</div></section>`).join(""):`<div class="list grid">${rows.map(card).join("")}</div>`}${member}`;
   app.querySelector(".filters").onclick=e=>{const b=e.target.closest("button"); if(!b) return;
     history.replaceState(null,"",`#/${k}${b.dataset.c?"/"+b.dataset.c:""}`); listing(k,b.dataset.c);
     app.querySelector(`.filters [data-c="${b.dataset.c}"]`).focus({preventScroll:true});};
 }
 function detail(d){
-  const c=CATS[d.occ], msg=`你好，我想查詢 Privé Closet 款號 ${d.code} 嘅檔期，出席日期係：`;
-  const same=SORTED.filter(x=>x!==d&&x.occ===d.occ).sort((a,b)=>(GROUP[b.color]===GROUP[d.color])-(GROUP[a.color]===GROUP[d.color])).slice(0,4);
+  const g=GROUP[d.color], msg=`你好，我想查詢 Privé Closet 款號 ${d.code} 嘅檔期，出席日期係：`;
+  const same=SORTED.filter(x=>x!==d).sort((a,b)=>(GROUP[b.color]===g)-(GROUP[a.color]===g)).slice(0,4);
   app.innerHTML=`<div class="detail"><div class="shots ${d.n===1?"one":""}">${Array.from({length:d.n},(_,j)=>`<img src="${img(d.code,j)}" alt="${esc(d.color)}晚裝 ${d.code}，第 ${j+1} 張相">`).join("")}</div>
-  <div class="info"><a class="back" href="#/${d.occ}">返回${c.zh}款式</a><h1>${d.code}</h1>
-  <dl><dt>場合</dt><dd>${c.zh}</dd><dt>顏色</dt><dd>${esc(d.color)}</dd><dt>尺碼</dt><dd>${esc(d.size||"請以 WhatsApp 查詢")}</dd><dt>租期</dt><dd>每次 3 日</dd></dl>
+  <div class="info"><a class="back" href="#/all/${g}">返回${g}款式</a><h1>${d.code}</h1>
+  <dl><dt>顏色</dt><dd>${esc(d.color)}</dd><dt>尺碼</dt><dd>${esc(d.size||"請以 WhatsApp 查詢")}</dd><dt>租期</dt><dd>每次 3 日</dd></dl>
   <a class="btn" target="_blank" rel="noopener" href="https://wa.me/${WA}?text=${encodeURIComponent(msg)}">以 WhatsApp 查詢檔期</a>
   <p class="note">晚裝以年費會籍形式租借。檔期由我們逐一確認，建議於出席日期最少 3 星期前預約。</p></div></div>
-  <section><div class="head"><h2>同場合的其他款式</h2><a class="more" href="#/${d.occ}">查看全部 ${n(c.f)} 款</a></div><div class="grid">${same.map(card).join("")}</div></section>${member}`;
+  <section><div class="head"><h2>同色系的其他款式</h2><a class="more" href="#/all/${g}">查看全部 ${n(x=>GROUP[x.color]===g)} 款</a></div><div class="grid">${same.map(card).join("")}</div></section>${member}`;
 }
 let first=true;
 function route(){
@@ -235,7 +235,7 @@ function route(){
   const isHow=a==="how"; document.body.className=d||k||isHow?"":"home";
   d?detail(d):k?listing(k,b):isHow?how():home();
   document.title=(d?d.code+"｜":k?CATS[k].zh+"｜":isHow?"如何租借｜":"")+"Privé Closet by BS｜晚裝款式";
-  document.querySelectorAll(".top nav a").forEach(x=>x.getAttribute("href")==="#/"+(d?d.occ:k||(isHow?"how":""))?x.setAttribute("aria-current","page"):x.removeAttribute("aria-current"));
+  document.querySelectorAll(".top nav a").forEach(x=>x.getAttribute("href")==="#/"+(d?"all":k||(isHow?"how":""))?x.setAttribute("aria-current","page"):x.removeAttribute("aria-current"));
   if(!first){scrollTo(0,0);app.focus({preventScroll:true})} first=false;
 }
 addEventListener("hashchange",route); route();
